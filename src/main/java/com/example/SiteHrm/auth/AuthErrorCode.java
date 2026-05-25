@@ -1,0 +1,10 @@
+package com.example.SiteHrm.auth;
+
+public enum AuthErrorCode {
+	INVALID_USERNAME,
+	INVALID_PASSWORD,
+	ACCOUNT_LOCKED,
+	ACCOUNT_DISABLED,
+	MICROSOFT_UNAUTHORIZED,
+	SERVER_ERROR
+}

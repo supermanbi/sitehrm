@@ -1,0 +1,36 @@
+package com.example.SiteHrm.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.web.SecurityFilterChain;
+
+@Configuration
+public class SecurityConfig {
+
+	@Bean
+	SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+		return http
+				.csrf(AbstractHttpConfigurer::disable)
+				.authorizeHttpRequests(authorize -> authorize
+						.requestMatchers(
+								"/",
+								"/login",
+								"/auth/login",
+								"/auth/microsoft",
+								"/auth/microsoft/callback",
+								"/css/**",
+								"/js/**",
+								"/images/**",
+								"/favicon.ico",
+								"/change-password",
+								"/dashboard-admin",
+								"/dashboard-reports",
+								"/check-in",
+								"/self-check-in")
+						.permitAll()
+						.anyRequest().authenticated())
+				.build();
+	}
+}

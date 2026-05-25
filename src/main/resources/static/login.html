@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Đăng nhập | SiteHRM</title>
+	<link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+	<main class="login-shell">
+		<section class="brand-panel" aria-label="SiteHRM">
+			<div class="brand-mark" aria-hidden="true">S</div>
+			<div>
+				<p class="module-name">Authentication</p>
+				<h1>SiteHRM</h1>
+				<p class="brand-copy">Quản lý nhân sự công trường, chấm công và báo cáo triển khai.</p>
+			</div>
+		</section>
+
+		<section class="login-panel" aria-labelledby="login-title">
+			<div class="login-heading">
+				<p class="version">SiteHRM v1.1</p>
+				<h2 id="login-title">Đăng nhập</h2>
+			</div>
+
+			<div id="systemError" class="system-error" role="alert" hidden>
+				<strong>Không thể kết nối đến hệ thống</strong>
+				<span>Vui lòng kiểm tra mạng và thử lại</span>
+			</div>
+
+			<form id="loginForm" novalidate>
+				<div id="serverError" class="server-error" role="alert" hidden></div>
+
+				<div class="field">
+					<label for="username">Tài khoản</label>
+					<input id="username" name="username" type="text" autocomplete="username" spellcheck="false" aria-describedby="usernameError">
+					<p id="usernameError" class="field-error"></p>
+				</div>
+
+				<div class="field">
+					<label for="password">Mật khẩu</label>
+					<div class="password-row">
+						<input id="password" name="password" type="password" autocomplete="current-password" aria-describedby="passwordError">
+						<button id="togglePassword" class="icon-button" type="button" aria-label="Hiện mật khẩu" title="Hiện mật khẩu">
+							<span aria-hidden="true">👁</span>
+						</button>
+					</div>
+					<p id="passwordError" class="field-error"></p>
+				</div>
+
+				<button id="loginButton" class="primary-button" type="submit">
+					<span class="button-text">ĐĂNG NHẬP</span>
+					<span class="spinner" aria-hidden="true"></span>
+				</button>
+			</form>
+
+			<div class="divider"><span>hoặc</span></div>
+
+			<button id="microsoftButton" class="microsoft-button" type="button">
+				<span class="ms-icon" aria-hidden="true">
+					<span></span><span></span><span></span><span></span>
+				</span>
+				Đăng nhập bằng Microsoft
+			</button>
+
+			<a class="forgot-link" href="/forgot-password">Quên mật khẩu</a>
+		</section>
+	</main>
+
+	<script src="/js/auth.js"></script>
+</body>
+</html>
